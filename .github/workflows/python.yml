@@ -85,7 +85,7 @@ jobs:
 
   email-notification:
     needs: [test]
-    if: always() && needs.test.result == 'failure'
+    if: always()
     runs-on: ubuntu-latest
 
     steps:
@@ -97,16 +97,16 @@ jobs:
           secure: true
           username: aniekchinedu8@gmail.com
           password: ${{ secrets.GMAIL_APP_PASSWORD }}
-          subject: "FlaskApp CI - Tests Failed"
+          subject: "FlaskApp CI - Email Test"
           to: aniekchinedu8@gmail.com
           from: FlaskApp GitHub Actions
           body: |
             Hello,
 
-            Your FlaskApp unit tests have failed.
+            This is a test email from your FlaskApp GitHub Actions workflow.
 
             Repository: ${{ github.repository }}
             Branch: ${{ github.ref_name }}
             Commit: ${{ github.sha }}
 
-            Please check your GitHub Actions workflow for details.
+            Gmail notification is working correctly.
