@@ -83,7 +83,7 @@ jobs:
             ${{ secrets.DOCKER_USERNAME }}/flaskapp:latest
             ghcr.io/${{ env.IMAGE_OWNER }}/flaskapp:latest
 
-    email-notification:
+  email-notification:
     needs: [test]
     if: failure()
     runs-on: ubuntu-latest
